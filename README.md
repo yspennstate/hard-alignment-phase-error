@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo
 
+DOI: [10.5281/zenodo.24449509](https://doi.org/10.5281/zenodo.24449509) (all versions); version 1.0: [10.5281/zenodo.24449510](https://doi.org/10.5281/zenodo.24449510)
+
 In multireference alignment one observes noisy copies of a signal in R^d, each cyclically shifted by an unknown random
 amount. The quasi maximum likelihood estimator aligns the observations jointly and averages them. Its power spectrum
 is biased, and Bandeira asked whether its Fourier phases are consistent once the power spectrum is corrected. They
