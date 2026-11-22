@@ -1,0 +1,519 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\Urlmuskip=0mu plus 1mu
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={A half-step phase error of the hard-alignment estimator in multireference alignment},pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\title{A half-step phase error of the hard-alignment estimator in multireference alignment}
+\author{Yitzchak Shmalo\\
+Einstein Institute of Mathematics, The Hebrew University of Jerusalem\\
+Givat Ram, Jerusalem, Israel}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In multireference alignment one observes noisy copies of a signal in $\R^d$, each cyclically shifted by an unknown
+random amount. The quasi maximum likelihood estimator aligns the observations jointly and averages them. Its power
+spectrum is biased, and Bandeira asked whether its Fourier phases are consistent once the power spectrum is
+corrected. They are not. Take $d$ equal to 6, 7, 10 or 11 and the truth a unit sinusoid of frequency one. At every
+sufficiently large fixed noise level, the phase of the first Fourier coefficient of the estimate converges to the
+set of midpoints between consecutive shifts of the true phase. If the Fourier magnitudes of the estimate are then
+replaced by the true ones, its distance to the nearest shift of the truth converges to $2\sin(\pi/(2d))$. The same
+failure holds on an open set of signals whose nonconstant Fourier coefficients are all nonzero. The deciding sign is
+that of an explicit Gaussian integral, which we enclose in rigorous bounds for every $d$ from 3 to 11.
+\end{abstract}
+
+\noindent\textbf{Keywords:} multireference alignment, maximum likelihood, consistency, Gaussian
+maxima, regular simplex.
+
+\noindent\textbf{MSC 2020:} 62F12, 62H12, 60G15.
+
+\section{Introduction}\label{sec:intro}
+
+Let $R_\ell$ denote the cyclic shift $(R_\ell v)_j=v_{j-\ell}$ on $\R^d$, with indices modulo $d$. In the
+multireference alignment model one observes
+\begin{equation}\label{eq:model}
+Y_i=R_{J_i}x+\sigma G_i,\qquad i=1,\dots,N,
+\end{equation}
+with $J_i$ uniform on $\Z/d\Z$, $G_i$ standard Gaussian vectors in $\R^d$, and all of these independent. The signal
+$x$ can only be recovered up to its orbit $\{R_\ell x\}$. Bandeira, Charikar, Singer and Zhu \cite{BCSZ} studied the
+quasi maximum likelihood estimator, which we call the hard-alignment estimator. It chooses shifts $\ell_1,\dots,\ell_N$ minimizing
+\begin{equation}\label{eq:qmle}
+\sum_{i,k=1}^N\bigl\|R_{-\ell_i}Y_i-R_{-\ell_k}Y_k\bigr\|^2
+\end{equation}
+and returns the average $\bar x=N^{-1}\sum_i R_{-\ell_i}Y_i$; this is the problem in equations (109) and (110) of
+Bandeira's lecture notes \cite{Bandeira}. The notes record that the power spectrum of $\bar x$ is biased, that the
+bias can be fixed, and that the Fourier phases of $\bar x$ are conjectured to be consistent. Open Problem 10.4(1)
+of \cite{Bandeira} asks whether the estimator is consistent after the power spectrum is fixed.
+
+Devilliers, Allassonni\`ere, Trouv\'e and Pennec \cite{DATP} showed that template estimation by Fr\'echet means in
+the quotient space is inconsistent, with a bias in quotient distance that is asymptotically linear in the noise level, and
+they observed this numerically for the cyclic group acting on $\R^d$. A bias of the power spectrum alone already
+produces such an error, and it disappears once the power spectrum is corrected. Bandeira's question is therefore
+about the phases. We answer it in the negative.
+
+Write $\widehat v_k=d^{-1/2}\sum_j v_j e^{-2\pi i jk/d}$ for the unitary discrete Fourier transform. The
+\emph{power-corrected estimate} with target magnitudes $m=(m_k)$ is the real signal $\tilde x$ with
+$\widehat{\tilde x}_k=m_k\,\widehat{\bar x}_k/|\widehat{\bar x}_k|$ (and $\widehat{\tilde x}_k=m_k$ when
+$\widehat{\bar x}_k=0$). With the oracle choice $m_k=|\widehat x_k|$ it has exactly the power spectrum of the truth.
+
+\begin{theorem}\label{thm:main}
+Let $d\in\{6,7,10,11\}$ and $x_j=\sqrt{2/d}\cos(2\pi j/d)$. There is $\sigma_0=\sigma_0(d)$ such that for every
+fixed $\sigma>\sigma_0$ the following holds.
+\begin{enumerate}
+\item Every population maximizer of the quasi likelihood (\Cref{sec:reduction}) has first Fourier coefficient
+nonzero, with argument congruent to $\pi/d$ modulo $2\pi/d$.
+\item Let $\tilde x_N$ be the power-corrected estimate built from $N$ observations, with target magnitudes
+either the oracle ones or any estimates converging almost surely to them. Then almost surely
+\[
+\min_{\ell}\bigl\|\tilde x_N-R_\ell x\bigr\|\to 2\sin\!\bigl(\pi/(2d)\bigr)\qquad(N\to\infty).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:open}
+Let $d\in\{6,7,10,11\}$ and $\sigma>\sigma_0(d)$. There is a nonempty open set $\mathcal U\subset\R^d$ of signals,
+all of whose Fourier coefficients $\widehat x_k$, $1\le k\le d-1$, are nonzero, such that for every $x\in\mathcal U$
+the oracle power-corrected estimate satisfies $\liminf_N\min_\ell\|\tilde x_N-R_\ell x\|>0$ almost surely.
+\end{theorem}
+
+The order of quantifiers in \Cref{thm:open} matters: the open set is chosen after the noise level. The proof
+rests on three facts. Profiling out the signal turns \eqref{eq:qmle} into the maximization of a Gaussian mean width
+over the unit sphere (\Cref{sec:reduction}). By the Gaussian maximum theorem of Mulgund \cite{Mulgund}, every
+maximizer is close to the template whose Fourier magnitudes are all equal (\Cref{sec:flat}). For a sinusoidal truth,
+shift and reflection symmetry force the dependence on the fitted phase to enter first at order $\sigma^{-d}$, with a
+coefficient proportional to an explicit integral $I_d$ (\Cref{sec:angular}). The sign of $I_d$ decides the phase; it
+is negative for $d=6,7,10,11$ and positive for $d=3,4,5,8,9$ (\Cref{sec:certificate}). The sign of $I_d$ for
+$d\ge12$ is not determined here, and neither is the behaviour of the estimator at low noise.
+
+\Cref{tab:map} shows what each section proves and what it uses, and \Cref{app:notation} lists the notation.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lp{0.44\textwidth}p{0.3\textwidth}@{}}
+\toprule
+Where & Result & Uses \\
+\midrule
+\Cref{sec:reduction} & \Cref{lem:profile}: profiling out the signal turns the quasi likelihood into a mean width & \\
+\Cref{sec:flat} & \Cref{lem:flat}: at high noise every maximizer has nearly equal Fourier magnitudes & \Cref{sec:reduction}, \Cref{thm:mulgund} \\
+\Cref{sec:angular} & \Cref{lem:angular,lem:Bstar}: the first phase-dependent term of the objective, with coefficient proportional to $I_d$ & \Cref{sec:reduction} \\
+\Cref{sec:certificate} & \Cref{prop:sign}: the sign of $I_d$ for $3\le d\le 11$ & an interval computation \\
+\Cref{sec:proofs} & \Cref{thm:main,thm:open} & \Cref{lem:flat,lem:angular,lem:Bstar,prop:sign} \\
+\bottomrule
+\end{tabular}
+\caption{What each section proves and what it uses.}\label{tab:map}
+\end{table}
+
+\begin{remark}
+For $d\in\{3,4,5,8,9\}$ the same argument shows that the population maximizers for the sinusoid have phase
+congruent to $0$ modulo $2\pi/d$ at high noise, so the power-corrected estimate is consistent for that signal.
+The failure in \Cref{thm:main} is therefore not a property of high noise alone. Restricting the fit
+to signals with a prescribed power spectrum, in practice an unbiased estimate of the true one, gives a different estimator, studied by Shahverdi, Str\"om and And\'en \cite{SSA}; the proof
+below uses the freedom of the unrestricted fit in the other frequencies. The marginalized maximum likelihood
+estimator is also different and is not treated here.
+\end{remark}
+
+\section{Reduction to a mean-width maximization}\label{sec:reduction}
+
+Let $H=\one^\perp$ and let $P$ be the orthogonal projection onto $H$. The constant Fourier coordinate of
+$R_{-\ell}Y$ does not depend on $\ell$, so \eqref{eq:qmle} depends only on the projections $PY_i$ and the mean of
+$\bar x$ is the sample mean of the observations. We assume from now on that $x\in H$; a nonzero mean only adds a
+consistent constant coordinate.
+
+For $w\in H$ and $y\in\R^d$ put
+\[
+h_w(y)=\max_{\ell}\ip{R_\ell w}{y}.
+\]
+Since $\sum_\ell R_\ell w=(\sum_j w_j)\one=0$, the scores $\ip{R_\ell w}{y}$ sum to zero and $h_w\ge 0$. Moreover
+$h_w(R_j y)=h_w(y)$ for every shift $R_j$, $h_w(y+t\one)=h_w(y)$, and $|h_v(y)-h_w(y)|\le\|v-w\|\,\|y\|$.
+
+\begin{lemma}\label{lem:profile}
+Write $z_i=R_{-\ell_i}PY_i$. Then $\sum_{i,k}\|z_i-z_k\|^2=2N\min_{v\in H}\sum_i\|z_i-v\|^2$, with the minimum at
+$v=\bar z$. Consequently the projection of $\bar x$ onto $H$ equals $\rho\, w$, where $w$ maximizes
+$F_N(w)=N^{-1}\sum_i h_w(PY_i)$ over the unit sphere $S_H$ of $H$ and $\rho=F_N(w)$.
+\end{lemma}
+
+\begin{proof}
+The first identity is the parallel axis formula. Hence the quasi maximum likelihood shifts, together with
+$v=\bar z$, minimize $\sum_i\|R_{-\ell_i}PY_i-v\|^2$ jointly over shifts and $v\in H$. For fixed $v=\rho w$ with
+$\rho\ge0$ and $\|w\|=1$, minimizing over each shift gives
+\[
+\tfrac12\sum_i\min_\ell\|R_{-\ell}PY_i-\rho w\|^2=\tfrac12\sum_i\|PY_i\|^2+N\bigl(\tfrac12\rho^2-\rho F_N(w)\bigr).
+\]
+Since $F_N\ge0$, the optimal radius is $\rho=F_N(w)$, with value $-\tfrac12F_N(w)^2$, so the
+joint minimizers are exactly the pairs with $w$ maximizing $F_N$. At a joint minimizer $v=\bar z$, which is
+the projection of $\bar x$.
+\end{proof}
+
+By \eqref{eq:model}, shift invariance of $h_w$ and of the law of $PG$, and the identity $h_w(PG+y)=h_w(G+y)$, the
+population objective is $\E h_w(PY)=\sigma F(w)$ with
+\[
+F(w)=\E\,h_w(G+ux),\qquad u=1/\sigma .
+\]
+We call the maximizers of $F$ on $S_H$ the population maximizers. In Fourier coordinates every $w\in S_H$ can be
+written $w=Ua$, where $a\in S_H$ has $\widehat a_k=|\widehat w_k|\ge0$ for all $k$ and $U$ is the real circulant
+orthogonal operator multiplying $\widehat v_k$ by $e^{i\varphi_k}$ with $\varphi_{-k}=-\varphi_k$ (a sign at the
+Nyquist frequency). We call $a$ the canonical template of $w$ and $\varphi_1$ its first phase. Since $U$ commutes
+with shifts and preserves the law of $G$,
+\begin{equation}\label{eq:canon}
+F(w)=H_a(uU^{\top}x),\qquad H_a(y)=\E\,h_a(G+y).
+\end{equation}
+A canonical template is symmetric, $a_{-j}=a_j$, so the reflection $(Tv)_j=v_{-j}$ permutes its shifts. Hence
+$H_a$ is invariant under shifts and under $T$. Writing $H_a(y)=\int h_a(z)\gamma_d(z-y)\,dz$ with $\gamma_d$ the
+standard Gaussian density and using $0\le h_a(z)\le\|z\|$, every derivative of $H_a$ is a convergent integral of
+$h_a$ against a polynomial times a translated Gaussian. These derivatives are continuous in $(a,y)$ and bounded for
+$a\in S_H$ and $y$ in compact sets.
+
+\section{Flat magnitudes}\label{sec:flat}
+
+Let $a_*=c(e_0-\one/d)$ with $c=\sqrt{d/(d-1)}$. It is the canonical template with $|\widehat a_k|^2=1/(d-1)$
+for every $k\ne0$, and the Gram matrix of its shifts is
+$\Delta=(dI-\one\one^{\top})/(d-1)$, the Gram matrix of a regular simplex with $d$ vertices on the unit sphere.
+
+We use the following theorem of Mulgund \cite[Corollary~2.7]{Mulgund}; the equality case was obtained independently
+by Su, Yang, Xu and C.-L.~I \cite[Corollary~4]{SYXI}, in the language of mean width. We state it for $d\times d$ matrices, the only case used.
+
+\begin{theorem}[Mulgund]\label{thm:mulgund}
+Let $S$ be a positive semidefinite $d\times d$ matrix with $S_{ii}\le1$, and let $X$ be a centered Gaussian vector with covariance $S$. Then
+$\E\max_iX_i\le\E\max_i\xi_i$, where $\xi$ is a centered Gaussian vector with covariance $\Delta$,
+and equality holds if and only if $S=\Delta$.
+\end{theorem}
+
+\begin{lemma}\label{lem:flat}
+For every neighborhood $\mathcal V$ of $a_*$ in the set of canonical templates there is $u_1>0$ such that, for
+$0<u<u_1$, every population maximizer has canonical template in $\mathcal V$.
+\end{lemma}
+
+\begin{proof}
+For $a\in S_H$ the scores $\ip{R_\ell a}{G}$ are centered Gaussian with covariance the Gram matrix $S_a$ of the
+shifts of $a$, which has unit diagonal. By \Cref{thm:mulgund}, $H_a(0)\le H_{a_*}(0)$. The circulant $S_a$ has
+eigenvalues $d|\widehat a_k|^2$, while $\Delta$ has eigenvalues $0$ at $k=0$ and $d/(d-1)$ otherwise. So equality
+forces $|\widehat a_k|^2=1/(d-1)$ for $k\ne0$, which for a canonical template means $a=a_*$. The map
+$a\mapsto H_a(0)$ is continuous and the set of canonical templates is compact, so $H_a(0)\le H_{a_*}(0)-g$ off
+$\mathcal V$ for some $g>0$. By \eqref{eq:canon} and the Lipschitz bound, $|F(w)-H_a(0)|\le u\|x\|$ for every $w$
+with canonical template $a$. For $u<g/(2\|x\|)$ every $w$ with template outside $\mathcal V$ has
+$F(w)<H_{a_*}(0)-u\|x\|\le\sup F$.
+\end{proof}
+
+\section{The angular term for a sinusoidal truth}\label{sec:angular}
+
+Let $A=\sqrt{2/d}$ and $x(\theta)_j=A\cos(\theta+2\pi j/d)$, so $x=x(0)$. If $w=Ua$ has first phase $\varphi_1$, then
+$U^\top x=x(-\varphi_1)$, since only the frequencies $\pm1$ of $x$ are nonzero. Put
+\[
+f_a(u,\theta)=H_a\bigl(u\,x(\theta)\bigr),\qquad\text{so that}\qquad F(Ua)=f_a(u,-\varphi_1).
+\]
+
+\begin{lemma}\label{lem:angular}
+There are a continuous function $B$ on canonical templates and a constant $K$, depending only on $d$, such that
+for $0<u\le1$
+\[
+f_a(u,\theta)-\frac{1}{2\pi}\int_0^{2\pi}f_a(u,\tau)\,d\tau
+=u^d\bigl(B(a)\cos(d\theta)+r_a(u,\theta)\bigr),\qquad \|r_a(u,\cdot)\|_{C^2}\le Ku .
+\]
+Moreover $f_a(u,\cdot)$ is even and $2\pi/d$-periodic.
+\end{lemma}
+
+\begin{proof}
+Since $x(\theta+2\pi/d)=R_{-1}x(\theta)$ and $x(-\theta)=Tx(\theta)$, the invariances of $H_a$ give periodicity
+and evenness. Expand $f_a$ in $u$ to order $d$ with integral remainder, and write $D^k$ for the $k$th derivative. The coefficient of $u^k$ is
+$D^kH_a(0)[x(\theta),\dots,x(\theta)]/k!$, a homogeneous polynomial of degree $k$ in $(\cos\theta,\sin\theta)$,
+hence a trigonometric polynomial of degree at most $k$. It is $2\pi/d$-periodic, so only frequencies divisible by
+$d$ occur, and it is constant for $k<d$. For $k=d$ evenness leaves the constant and $B(a)\cos(d\theta)$, where
+$B(a)$ is a fixed linear functional of $D^dH_a(0)$ and so is continuous in $a$. The remainder involves
+$D^{d+1}H_a$ along the segment to $ux(\theta)$; its $\theta$-derivatives up to order two involve $D^{d+1}H_a$ to
+$D^{d+3}H_a$ on a compact set, which are bounded uniformly in $a$.
+\end{proof}
+
+\begin{lemma}\label{lem:Bstar}
+$B(a_*)=c\,A^d\,d\,2^{1-d}\,I_d$, where
+\[
+I_d=(-1)^{d+1}\int_{-\infty}^{\infty}\Phi(t)^d\,[s^d]\log\Phi(t+s)\,dt
+\]
+and $\Phi$ is the standard normal distribution function.
+\end{lemma}
+
+\begin{proof}
+Write $G=(Z_0,\dots,Z_{d-1})$ and $\bar Z=d^{-1}\sum_\ell Z_\ell$. Then $\ip{R_\ell a_*}{G+ux(\theta)}=c(Z_\ell-\bar Z+ux(\theta)_\ell)$, since $x(\theta)$
+has mean zero, and removing the common term $\bar Z$ does not change the expected maximum. Thus
+$f_{a_*}(u,\theta)=c\,\E M_\theta$ with $M_\theta=\max_\ell(Z_\ell+ux(\theta)_\ell)$. Its distribution function is
+$F_\theta(t)=\prod_\ell\Phi(t-ux(\theta)_\ell)$, and the Taylor polynomial of order $d$ in $u$ at $u=0$ of
+$\log F_\theta(t)$ is
+\[
+d\log\Phi(t)+\sum_{k=1}^{d}(-u)^k\,[s^k]\log\Phi(t+s)\;p_k(\theta),\qquad
+p_k(\theta)=\sum_\ell x(\theta)_\ell^k .
+\]
+Expanding $\cos^k$ by the binomial theorem and summing over the $d$-th roots of unity, $p_k$ is constant for
+$1\le k<d$, and $p_d(\theta)$ equals a constant plus $A^d\,d\,2^{1-d}\cos(d\theta)$, from the two extreme terms.
+Exponentiating, the first $\theta$-dependent term of the expansion of $F_\theta(t)$ in $u$ is
+$(-u)^d\Phi(t)^d[s^d]\log\Phi(t+s)\,A^dd\,2^{1-d}\cos(d\theta)$. Finally
+$\E M_\theta=\int_0^\infty(1-F_\theta)-\int_{-\infty}^0F_\theta$, so differences in $\theta$ of $\E M_\theta$ are
+minus the integrals of the differences of $F_\theta$. Differentiation in $u$ under the integral through order $d$
+is justified because each differentiated product contains a polynomial times a translated Gaussian density, dominated
+for $u\le1$ by an integrable function. Comparing coefficients of $u^d\cos(d\theta)$ gives the formula.
+\end{proof}
+
+\section{Certified values of the integral}\label{sec:certificate}
+
+\begin{proposition}\label{prop:sign}
+The values $I_d$ for $3\le d\le11$ lie in the intervals of \Cref{tab:I}. In particular $I_d<0$ for
+$d\in\{6,7,10,11\}$ and $I_d>0$ for $d\in\{3,4,5,8,9\}$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrr}
+\toprule
+$d$ & lower bound for $10^{12}I_d$ & upper bound for $10^{12}I_d$\\
+\midrule
+3 & 68916111927 & 68916111928\\
+4 & 10488681002 & 10488681003\\
+5 & 286941650 & 286941651\\
+6 & $-201851127$ & $-201851126$\\
+7 & $-12436865$ & $-12436864$\\
+8 & 8260273 & 8260274\\
+9 & 642303 & 642304\\
+10 & $-421969$ & $-421968$\\
+11 & $-34940$ & $-34939$\\
+\bottomrule
+\end{tabular}
+\caption{Certified enclosures of $I_d$ for $3\le d\le11$, as printed by \texttt{certify.py}. In each row
+$10^{12}I_d$ lies between the two integers.}\label{tab:I}
+\end{table}
+
+\begin{proof}[Proof of \Cref{prop:sign}]
+With $p=\Phi(t)$, the integrand of $I_d$ equals the entire function
+\[
+q_d(t)=(-1)^{d+1}[s^d]\sum_{j=1}^d\frac{(-1)^{j-1}}{j}\,p^{d-j}\bigl(\Phi(t+s)-p\bigr)^j,
+\]
+because $|\Phi(t+s)-p|\le|s|e^{|\operatorname{Im}s|^2/2}$ for real $t$, and so the logarithmic series in $(\Phi(t+s)-p)/p$ may be truncated at $j=d$. This form
+does not divide by small values of $\Phi$.
+
+\emph{Tails.} For $|t|\ge10$ and $|s|\le1$, integrating the density along the segment gives
+$|\Phi(t+s)-p|<e^{-(|t|-1)^2/2}$. Cauchy's estimate on $|s|=1$ and $0\le p\le1$ bound the contribution of
+$|t|\ge10$ by $2de^{-81/2}/9<10^{-15}$.
+
+\emph{Quadrature.} On the strip $|\operatorname{Im}t|\le1$ one has $|\Phi(t)|<2$ and, for $|s|\le1$, the density
+on the segment from $t$ to $t+s$ is at most $e^2/\sqrt{2\pi}<3$ in absolute value. Hence $|q_d|\le5^d$ there, and
+Cauchy's estimate gives $|q_d^{(17)}(t)|/17!\le5^d$ for real $t$. The interval $[-10,10]$ is divided into panels of
+length $1/8$, and on each the integrand is replaced by its interpolant at $17$ equispaced nodes. The product of the
+distances to the nodes is at most $16!\,128^{-17}$, so the total interpolation error is at most
+$20\cdot5^d\,16!/128^{17}<10^{-13}$ for $d\le11$. The quadrature weights are computed as exact rationals.
+
+\emph{Node values.} At the nodes $t=i/128$ the values of $\Phi$ and of the Gaussian density are enclosed in
+intervals with integer endpoints in units of $10^{-45}$, rounded outwards. The constant $\pi$ comes from Machin's
+formula with alternating series bounds, $\Phi$ from the series
+$\Phi(t)=\tfrac12+t\gamma(t)\sum_{j\ge0}t^{2j}/(2j+1)!!$ with an explicit tail bound, and the exponential from
+correctly rounded decimal arithmetic. The coefficients $l_k=p^k[s^k]\log\Phi(t+s)$ satisfy
+\[
+l_k=b_k-\frac1k\sum_{j=1}^{k-1}j\,l_j\,b_{k-j},\qquad
+b_k=p^{k-1}\gamma(t)\,(-1)^{k-1}\mathrm{He}_{k-1}(t)/k!,
+\]
+obtained from the logarithmic derivative of $\Phi(t+ps)/p=1+\sum_k b_ks^k$, with $\gamma$ the standard normal density, with $\mathrm{He}$ the probabilists'
+Hermite polynomials. Interval arithmetic through these identities, plus the tail and quadrature bounds, gives the
+table. The program \texttt{certify.py} carries out the computation in exact integer and rational arithmetic using
+only the Python standard library.
+\end{proof}
+
+Two checks by other routes agree with the table. Computing the Taylor coefficients of $\log\Phi(t+s)$ by a
+Cauchy sum on a circle and integrating by Gauss--Legendre quadrature in floating point gives values of
+$10^{12}I_d$ inside every interval of \Cref{tab:I}. Direct numerical integration of $\E M_\theta$ at
+$\theta=\pi/d$ and $\theta=0$ for $d=6$ and $d=5$ agrees with the sign and size of the leading term. The ratio of
+the computed difference to $-2u^dB(a_*)/c$ is $0.89$, $0.97$ and $0.99$ at $u=1,\ 0.5,\ 0.3$ for $d=6$, and $1.48$, $1.13$, $1.05$ for $d=5$.
+
+\section{Proofs of the theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of \Cref{thm:main}(1)]
+Fix $d\in\{6,7,10,11\}$, so $B(a_*)<0$ by \Cref{lem:Bstar} and \Cref{prop:sign}. By continuity choose a compact
+neighborhood $\mathcal V$ of $a_*$ in which $B(a)\le B(a_*)/2$ and $\widehat a_1\ge\widehat a_{*,1}/2$. Put
+$\theta_n=\pi/d+2\pi n/d$ for $n\in\Z$ and choose $\delta\in(0,\pi/(3d)]$, so that $\cos(d\theta)\le-1/2$ for
+$|\theta-\theta_n|\le\delta$. Outside these intervals $\cos(d\theta)\ge-\cos(d\delta)$, so by \Cref{lem:angular}
+the value of $f_a(u,\cdot)$ there is below its value at $\theta_n$ by at least
+$u^d\bigl(|B(a_*)|(1-\cos d\delta)/2-2Ku\bigr)$, which is positive for small $u$. Inside an interval,
+$\partial_\theta^2f_a=u^d\bigl(-d^2B(a)\cos(d\theta)+\partial_\theta^2r_a\bigr)\le u^d\bigl(d^2B(a_*)/4+Ku\bigr)<0$ for
+small $u$. By evenness and periodicity $f_a(u,\cdot)$ is symmetric about each $\theta_n$, so $\theta_n$ is a
+critical point and, by strict concavity, the unique maximizer in its interval. All $\theta_n$ give the same value.
+Hence for $u$ below some $u_2$ and every $a\in\mathcal V$ the maximizers of $f_a(u,\cdot)$ are exactly the
+$\theta_n$. Take $\sigma_0=1/\min(u_1,u_2,1)$ with $u_1$ from \Cref{lem:flat} for this $\mathcal V$. A population
+maximizer $w=Ua$ then has $a\in\mathcal V$, so $\widehat w_1\ne0$, and $-\varphi_1$ maximizes $f_a(u,\cdot)$,
+so $\varphi_1\equiv\pi/d$ modulo $2\pi/d$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}(2)]
+At fixed $\sigma$, $N^{-1}\sum_ih_w(PY_i)\to\sigma F(w)$ uniformly on $S_H$ almost surely: the strong law holds
+on a finite net, and $|h_v(PY_i)-h_w(PY_i)|\le\|v-w\|\|Y_i\|$ together with the strong law for $\|Y_i\|$ controls
+the rest. By compactness every limit point of a sequence of maximizers of $F_N$ is a population maximizer. The
+first phase is continuous where $\widehat w_1\ne0$, so by part (1) the first phase of $\bar x_N$ approaches
+$\pi/d+2\pi\Z/d$ almost surely, and $\rho_N=F_N(w_N)\to\sigma\sup F>0$. The truth has only the frequencies
+$\pm1$, and $x(\theta)$ has first phase $\theta$, so the oracle power-corrected estimate is $x(\psi_N)$, where $\psi_N$
+is the first phase of $\bar x_N$. Two unit sinusoids $x(\alpha),x(\beta)$ satisfy $\|x(\alpha)-x(\beta)\|=2|\sin((\alpha-\beta)/2)|$, and
+$R_\ell x=x(-2\pi\ell/d)$. The nearest point of the orbit is therefore at phase distance tending to $\pi/d$, which
+gives the limit $2\sin(\pi/(2d))$. With target magnitudes converging to the true ones, the estimate differs from
+the oracle one by a quantity tending to zero, by Parseval's identity.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:open}]
+Fix $\sigma>\sigma_0$, $u=1/\sigma$, and let $x^0=x(0)$ be the sinusoid. By \Cref{sec:reduction} the mean of a
+signal does not affect the alignment or the phases, so it suffices to find an open set $\mathcal U_0\subset H$ and
+take $\mathcal U=\mathcal U_0+\R\one$. The set $\mathcal M$ of population
+maximizers for $x^0$ is compact, and every $w\in\mathcal M$ has $\widehat w_1\ne0$ and first phase in $\pi/d+2\pi\Z/d$. Choose
+an open neighborhood $\mathcal W$ of $\mathcal M$ in $S_H$ on which $|\widehat w_1|$ is bounded below and the first
+phase is within $\pi/(6d)$ of $\pi/d+2\pi\Z/d$. By compactness $F\le\sup F-g'$ off $\mathcal W$ for some $g'>0$. For
+a truth $x$ with $\|x-x^0\|<\eta$ the objectives differ by at most $u\eta$ uniformly on $S_H$, since $h_w$ is
+$1$-Lipschitz. If $2u\eta<g'$, every population maximizer for $x$ lies in $\mathcal W$. Shrinking $\eta$, the first
+coefficient of $x$ is nonzero with phase within $\pi/(6d)$ of $0$. The first phases of the shifts $R_\ell x$ then
+lie within $\pi/(6d)$ of $2\pi\Z/d$, while every limit point of the empirical first phases lies within $\pi/(6d)$
+of $\pi/d+2\pi\Z/d$, by the uniform convergence argument above applied to $x$. The angular gap is at least
+$2\pi/(3d)$, so the first Fourier coefficients of $\tilde x_N$ and of every $R_\ell x$, which have the same modulus
+$|\widehat x_1|$, eventually differ by at least $2|\widehat x_1|\sin(\pi/(3d))>0$. Finally the signals with all
+$\widehat x_k\ne0$ for $1\le k\le d-1$ form an open dense set, so the ball of radius $\eta$ about $x^0$ contains a
+smaller open ball $\mathcal U_0$ of such signals.
+\end{proof}
+
+\section*{Acknowledgments and funding}
+
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent
+memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results,
+coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain
+paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the Brain framework
+repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European
+Union's Horizon Europe research and innovation programme (grant agreement No.\ 101041711), by the Simons Foundation
+(as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning), by Heights Labs, by
+Convex Nexus Capital, and by the Israel Science Foundation (grants 2258/19 and 4101/25).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a broader research project on proving open problems with AI systems.
+The arguments and the programs were developed with AI systems (OpenAI Codex and Anthropic Claude
+agents), which also drafted the text. The question is Bandeira's \cite{Bandeira}, and the geometric input is the
+Gaussian maximum theorem of Mulgund \cite{Mulgund}, with the equality case also due to Su, Yang, Xu and C.-L.~I \cite{SYXI}.
+The author directed the work and is responsible for the content of the paper and for decisions concerning its
+dissemination.
+
+\section*{Data and code availability}
+
+The programs and their output are in the public repository
+\begin{center}
+\url{https://github.com/yspennstate/hard-alignment-phase-error/tree/v1.0}
+\end{center}
+It holds \texttt{certify.py}, the interval certificate, which uses only the Python standard library; its
+output \texttt{certificate.txt}; \texttt{check\_coefficients.py}, the floating-point recomputation of $I_d$; and
+\texttt{check\_quadrature.py}, the direct numerical integration of $\E M_\theta$. The two checks use \texttt{mpmath}, and \texttt{check\_coefficients.py} also uses \texttt{numpy}.
+
+\appendix
+\section{Notation}\label{app:notation}
+The last column gives the place where each symbol first appears.
+
+\begin{center}\small\begin{tabular}{@{}lp{0.58\textwidth}l@{}}\toprule
+Symbol & Meaning & First appears \\ \midrule
+$d$ & length of the signal; indices are taken modulo $d$ & \Cref{sec:intro} \\
+$R_\ell$ & cyclic shift, $(R_\ell v)_j=v_{j-\ell}$ & \Cref{sec:intro} \\
+$x$ & the true signal & \Cref{sec:intro} \\
+$Y_i,\ J_i,\ G_i$ & observations, random shifts, standard Gaussian noise vectors & \Cref{sec:intro} \\
+$\sigma,\ N$ & noise level and number of observations & \Cref{sec:intro} \\
+$\ell_i$ & shifts chosen by the quasi maximum likelihood estimator & \Cref{sec:intro} \\
+$\bar x$ & average of the aligned observations & \Cref{sec:intro} \\
+$\widehat v_k$ & unitary discrete Fourier transform & \Cref{sec:intro} \\
+$\widehat x,\ \widehat{\bar x}$ & Fourier transforms of $x$ and $\bar x$ & \Cref{sec:intro} \\
+$m,\ \tilde x$ & target magnitudes and the power-corrected estimate & \Cref{sec:intro} \\
+$\sigma_0$ & noise level above which the theorems hold & \Cref{thm:main} \\
+$\mathcal U$ & open set of signals in \Cref{thm:open} & \Cref{thm:open} \\
+$I_d$ & the integral whose sign decides the phase & \Cref{sec:intro} \\
+$H,\ \one,\ P$ & mean-zero subspace, all-ones vector, orthogonal projection onto $H$ & \Cref{sec:reduction} \\
+$h_w$ & $h_w(y)=\max_\ell\ip{R_\ell w}{y}$ & \Cref{sec:reduction} \\
+$S_H$ & unit sphere of $H$ & \Cref{lem:profile} \\
+$z_i,\ \bar z$ & aligned projected observations and their mean & \Cref{lem:profile} \\
+$F_N,\ \rho$ & empirical mean width and the optimal radius & \Cref{lem:profile} \\
+$u,\ F$ & $u=1/\sigma$ and the population objective $F(w)=\E h_w(G+ux)$ & \Cref{sec:reduction} \\
+$a,\ U,\ \varphi_k$ & canonical template, phase operator and Fourier phases of $w=Ua$ & \Cref{sec:reduction} \\
+$\widehat a,\ \widehat w$ & Fourier transforms of $a$ and $w$ & \Cref{sec:reduction} \\
+$H_a$ & $H_a(y)=\E h_a(G+y)$ & \Cref{sec:reduction} \\
+$T$ & reflection, $(Tv)_j=v_{-j}$ & \Cref{sec:reduction} \\
+$\gamma_d,\ \gamma$ & standard Gaussian density on $\R^d$ and on $\R$ & \Cref{sec:reduction} \\
+$a_*,\ c$ & flat template $c(e_0-\one/d)$, with $c=\sqrt{d/(d-1)}$ & \Cref{sec:flat} \\
+$\Delta$ & Gram matrix of a regular simplex with $d$ vertices & \Cref{sec:flat} \\
+$S_a$ & Gram matrix of the shifts of $a$ & \Cref{lem:flat} \\
+$\mathcal V,\ g$ & neighborhood of $a_*$ and a gap in the objective & \Cref{lem:flat} \\
+$A,\ x(\theta)$ & $A=\sqrt{2/d}$ and the sinusoid $x(\theta)_j=A\cos(\theta+2\pi j/d)$ & \Cref{sec:angular} \\
+$f_a$ & $f_a(u,\theta)=H_a(u\,x(\theta))$ & \Cref{sec:angular} \\
+$B,\ K,\ r_a$ & coefficient of the angular term, a constant and the remainder & \Cref{lem:angular} \\
+$D^k$ & $k$th derivative & \Cref{lem:angular} \\
+$\Phi$ & standard normal distribution function & \Cref{lem:Bstar} \\
+$Z_\ell,\ \bar Z$ & coordinates of $G$ and their mean & \Cref{lem:Bstar} \\
+$M_\theta,\ F_\theta$ & $\max_\ell(Z_\ell+ux(\theta)_\ell)$ and its distribution function & \Cref{sec:angular} \\
+$p_k$ & power sums $\sum_\ell x(\theta)_\ell^k$ & \Cref{sec:angular} \\
+$q_d,\ l_k,\ b_k$ & integrand of $I_d$ and the coefficients used to compute it & \Cref{sec:certificate} \\
+$\mathrm{He}_k$ & probabilists' Hermite polynomials & \Cref{sec:certificate} \\
+$\theta_n,\ \delta$ & the maximizing phases $\pi/d+2\pi n/d$ and a half-width around them & \Cref{sec:proofs} \\
+$\psi_N$ & first phase of $\bar x_N$ & \Cref{sec:proofs} \\
+$\alpha,\ \beta$ & two phases & \Cref{sec:proofs} \\
+$x^0,\ \eta,\ \mathcal M,\ \mathcal W,\ \mathcal U_0$ & the sinusoid, a radius, the population maximizers, a neighborhood of them, a ball of signals & \Cref{sec:proofs} \\
+$g'$ & a gap in the objective off $\mathcal W$ & \Cref{sec:proofs} \\
+\bottomrule\end{tabular}\end{center}
+
+\begin{thebibliography}{99}
+
+\bibitem{Bandeira}
+A.~S. Bandeira, \emph{Ten lectures and forty-two open problems in the mathematics of data science}, lecture notes,
+MIT course 18.S096, Fall 2015.
+
+\bibitem{BCSZ}
+A.~S. Bandeira, M.~Charikar, A.~Singer and A.~Zhu, Multireference alignment using semidefinite programming,
+arXiv:1308.5256, 2013.
+
+\bibitem{DATP}
+L.~Devilliers, S.~Allassonni\`ere, A.~Trouv\'e and X.~Pennec, Inconsistency of template estimation by minimizing
+of the variance/pre-variance in the quotient space, arXiv:1706.10125, 2017.
+
+\bibitem{Mulgund}
+A.~Mulgund, Stochastic domination of Gaussian maxima: a resolution of the weak simplex conjecture,
+arXiv:2607.14087v4, 2026.
+
+\bibitem{SSA}
+V.~Shahverdi, E.~Str\"om and J.~And\'en, Moment constraints and phase recovery for multireference alignment,
+arXiv:2409.04868, 2024.
+
+\bibitem{SYXI}
+M.~Su, K.~Yang, H.~Xu and C.-L.~I, The equality cases of the weak simplex conjecture, arXiv:2608.19093, 2026.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}
+
+\end{thebibliography}
+
+\end{document}
